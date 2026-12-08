@@ -380,8 +380,9 @@ namespace Cnp.Sdk.Test.Unit
             config["proxyPort"] = "123";
             var tempCnp = new CnpOnline(config);
 
-            // Expect a WebException because an invalid proxy configuration is set
-            Assert.Throws<WebException>(() => tempCnp.Sale(sale));
+            // Expect AggregateException from sync-over-async path, wrapping CnpOnlineException
+            var ex = Assert.Throws<AggregateException>(() => tempCnp.Sale(sale));
+            Assert.IsInstanceOf<CnpOnlineException>(ex.InnerException);
         }
 
         [Test]

@@ -8,7 +8,7 @@ namespace Cnp.Sdk
      */
     public class CnpVersion
     {
-        public const String CurrentCNPXMLVersion = "12.51";
-        public const String CurrentCNPSDKVersion = "12.51.0";
+        public const String CurrentCNPXMLVersion = "12.52";
+        public const String CurrentCNPSDKVersion = "12.52.0";
     }
 }

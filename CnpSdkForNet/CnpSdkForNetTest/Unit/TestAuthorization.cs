@@ -1469,5 +1469,58 @@ namespace Cnp.Sdk.Test.Unit
             Assert.NotNull(authorizationResponse);
             Assert.AreEqual(123, authorizationResponse.cnpTxnId);
         }
+
+        [Test]
+        public void TestRealtimeIncrementalAuthWithCardholderAuthenticationEciAndIdentityBundle()
+        {
+            var realtimeIncrementalAuth = new realtimeIncrementalAuthorization
+            {
+                orderId = "12344",
+                amount = 106,
+                orderSource = orderSourceType.ecommerce,
+                reportGroup = "Planets",
+                cnpTxnId = 123456,
+                card = new cardType
+                {
+                    type = methodOfPaymentTypeEnum.VI,
+                    number = "4100000000000001",
+                    expDate = "1225"
+                },
+                cardholderAuthentication = new fraudCheckType
+                {
+                    eci = "05"
+                },
+                identityBundle = new identityBundle
+                {
+                    merchantId = "2222",
+                    entityId = "3333",
+                    entityReference = "3batchauthandcapture",
+                    resourceId = "12",
+                    resourceReference = "111111111111111",
+                    commandId = "111",
+                    commandReference = "12345",
+                    orderReference = "124"
+                }
+            };
+
+            var mock = new Mock<Communications>();
+            if (config["encryptOltpPayload"] == "true")
+            {
+                mock.Setup(communications => communications.HttpPost(It.IsRegex(".*<cnpOnlineRequest.*<encryptedPayload.*</encryptedPayload>.*", RegexOptions.Singleline)))
+                    .Returns("<cnpOnlineResponse version='12.52' response='0' message='Valid Format' xmlns='http://www.vantivcnp.com/schema'><authorizationResponse><cnpTxnId>123</cnpTxnId></authorizationResponse></cnpOnlineResponse>");
+            }
+            else
+            {
+                mock.Setup(communications => communications.HttpPost(It.IsRegex(".*<realtimeIncrementalAuthorization.*<cardholderAuthentication>.*<eci>05</eci>.*</cardholderAuthentication>.*<identityBundle>.*<merchantId>2222</merchantId>.*<entityId>3333</entityId>.*<entityReference>3batchauthandcapture</entityReference>.*<resourceId>12</resourceId>.*<resourceReference>111111111111111</resourceReference>.*<commandId>111</commandId>.*<commandReference>12345</commandReference>.*<orderReference>124</orderReference>.*</identityBundle>.*</realtimeIncrementalAuthorization>.*", RegexOptions.Singleline)))
+                    .Returns("<cnpOnlineResponse version='12.52' response='0' message='Valid Format' xmlns='http://www.vantivcnp.com/schema'><authorizationResponse><cnpTxnId>123</cnpTxnId></authorizationResponse></cnpOnlineResponse>");
+            }
+
+            var mockedCommunication = mock.Object;
+            cnp.SetCommunication(mockedCommunication);
+            var response = cnp.realtimeIncrementalAuth(realtimeIncrementalAuth);
+
+            Assert.NotNull(response);
+            Assert.AreEqual(123, response.cnpTxnId);
+        }
     }
 }
