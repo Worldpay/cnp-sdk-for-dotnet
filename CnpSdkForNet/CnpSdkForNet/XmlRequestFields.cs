@@ -2532,6 +2532,7 @@ namespace Cnp.Sdk
         private bool authenticatedByMerchantField;
         private bool authenticatedByMerchantSet;
         public string tokenAuthenticationValue;
+        public string eci;
         public bool authenticatedByMerchant
         {
             get { return authenticatedByMerchantField; }
@@ -2547,6 +2548,7 @@ namespace Cnp.Sdk
             if (authenticatedByMerchantSet) xml += "\r\n<authenticatedByMerchant>" + authenticatedByMerchantField + "</authenticatedByMerchant>";
             if (authenticationProtocolVersion != null) xml += "\r\n<authenticationProtocolVersion>" + authenticationProtocolVersion + "</authenticationProtocolVersion>";
             if (tokenAuthenticationValue != null) xml += "\r\n<tokenAuthenticationValue>" + tokenAuthenticationValue + "</tokenAuthenticationValue>";
+            if (eci != null) xml += "\r\n<eci>" + SecurityElement.Escape(eci) + "</eci>";
             return xml;
         }
     }
@@ -3188,6 +3190,7 @@ namespace Cnp.Sdk
         }
         private long originalTransactionAmountField;
         private bool originalTransactionAmountSet;
+        public identityBundle identityBundle;
         public long originalTransactionAmount
         {
             get
@@ -3275,9 +3278,6 @@ namespace Cnp.Sdk
                 conversionAffiliateIdSet = true;
             }
         }
-
-        //12.41 identityBundle
-        public identityBundle identityBundle;
 
         //12.48 pazeEncryptedPayload
         private string pazeEncryptedPayloadField;
@@ -8120,6 +8120,7 @@ namespace Cnp.Sdk
 
         private long originalTransactionAmountField;
         private bool originalTransactionAmountSet;
+        public identityBundle identityBundle;
         public long originalTransactionAmount
         {
             get
@@ -8212,6 +8213,10 @@ namespace Cnp.Sdk
             if (originalTransactionAmountSet)
             {
                 xml += "\r\n<originalTransactionAmount>" + originalTransactionAmount + "</originalTransactionAmount>";
+            }
+            if (identityBundle != null)
+            {
+                xml += "\r\n<identityBundle>" + identityBundle.Serialize() + "\r\n</identityBundle>";
             }
             xml += "\r\n</realtimeIncrementalAuthorization>";
             return xml;

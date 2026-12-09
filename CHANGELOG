@@ -2,6 +2,12 @@
 = Worldpay CNP CHANGELOG
 
 
+==Change Log for 12.52 (December 08,2026)
+Change: [cnpAPI v12.52] In existing complex type 'fraudCheckType', new optional element 'eci' is added.
+Change: [cnpAPI v12.52] In existing transaction 'realtimeIncrementalAuthorization', new optional complex element 'identityBundle' is added.
+Change: [cnpAPI v12.52] In existing response 'authorizationResponse', new optional element 'visaDcapIndicator' is added.
+Change: [cnpAPI v12.52] In existing response 'saleResponse', new optional element 'visaDcapIndicator' is added.
+
 ==Change Log for 12.51 (September 24,2026)
 Change: [cnpAPI v12.51.0] In existing element 'batchTotalAmountType' totalDigits changed from '10' to '12'  
 

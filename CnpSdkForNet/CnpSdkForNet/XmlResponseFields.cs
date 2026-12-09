@@ -2198,6 +2198,7 @@ namespace Cnp.Sdk
 
         private tlid tlidField;
         private bool preferredCustomerDecisionField;
+        private string visaDcapIndicatorField;
 
 
         /// <remarks/>
@@ -2640,6 +2641,18 @@ namespace Cnp.Sdk
             {
                 this.preferredCustomerDecisionField = value;
                
+            }
+        }
+
+        public string visaDcapIndicator
+        {
+            get
+            {
+                return this.visaDcapIndicatorField;
+            }
+            set
+            {
+                this.visaDcapIndicatorField = value;
             }
         }
     }
@@ -4555,6 +4568,7 @@ namespace Cnp.Sdk
         private string cardDetailsField;
         private bool preferredCustomerDecisionField;
         private tlid tlidField;
+        private string visaDcapIndicatorField;
 
 
         /// <remarks/>
@@ -5080,6 +5094,18 @@ namespace Cnp.Sdk
             set
             {
                 this.tlidField = value;
+            }
+        }
+
+        public string visaDcapIndicator
+        {
+            get
+            {
+                return this.visaDcapIndicatorField;
+            }
+            set
+            {
+                this.visaDcapIndicatorField = value;
             }
         }
     }
